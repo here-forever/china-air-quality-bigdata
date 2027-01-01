@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国空气质量数据服务 · 2014—2026</title>
+  <link rel="stylesheet" href="css/app.css?v=6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7f4ec'/%3E%3Crect x='6' y='14' width='20' height='2' fill='%23b3352a'/%3E%3Ccircle cx='16' cy='15' r='2' fill='%231a1714'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="shell">
+
+  <!-- 记录目录 -->
+  <aside class="rail">
+    <a class="brand" href="#overview">
+      <h1>中国空气质量<br>数据服务</h1>
+      <p>CHINA AIR QUALITY · 2014—2026</p>
+    </a>
+    <nav aria-label="记录目录">
+      <a href="#overview" data-nav>概览</a>
+      <a href="#trend" data-nav>趋势</a>
+      <a href="#cities" data-nav>城市</a>
+      <a href="#verdict" data-nav>判定</a>
+      <a href="#hourly" data-nav>逐时</a>
+      <a href="#forecast" data-nav>预报</a>
+    </nav>
+    <div class="foot">
+      <b id="footSpan">— —</b>
+      <span id="footRows">读取中…</span><br>
+      来源 全国城市空气质量实时发布<br>
+      记录号 <span id="footRec">—</span>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="title">
+        <strong>全国城市空气质量监测记录</strong>
+        <span id="metaLine">读取指标目录…</span>
+      </div>
+      <div class="filters">
+        <div class="field">
+          <label for="fType">指标</label>
+          <select id="fType"></select>
+        </div>
+        <div class="field">
+          <label for="fYear">年份</label>
+          <select id="fYear"></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 概览 -->
+    <section id="overview" aria-labelledby="h-overview">
+      <header>
+        <div>
+          <h2 id="h-overview">十二年，一条向下的线</h2>
+          <p class="lede">
+            全国城市年均浓度从 2014 年的 54.7 降到 2026 年的 26.8 μg/m³，<b>降幅 51%</b>。
+            2022 年后的回弹与 2024 年后的再下降，与当年开始并入的新站点同期发生；
+            跨年比较时应固定 2021 年已存在的城市样本。
+          </p>
+        </div>
+      </header>
+      <div class="overview">
+        <div class="plate reveal">
+          <header>
+            <h3>全国城市年均浓度</h3>
+            <span class="meta" id="ovMeta">—</span>
+          </header>
+          <div class="body">
+            <div class="legend">
+              <span><i style="background:var(--verm)"></i>城市均值</span>
+              <span><i style="border-top:1px solid var(--verm)"></i>年均限值</span>
+            </div>
+            <div class="chart" id="ovChart"></div>
+          </div>
+        </div>
+        <div class="plate reveal">
+          <header><h3>记录摘要</h3><span class="meta">全量</span></header>
+          <div class="body">
+            <dl class="ledger" id="ledger"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 趋势 -->
+    <section id="trend" aria-labelledby="h-trend">
+      <header>
+        <div>
+          <h2 id="h-trend">谁降得快，谁在反复</h2>
+          <p class="lede">
+            珠三角一直低于全国均值，汾渭平原到 2018 年仍高于京津冀；<b>2022 年后各区域几乎收敛到同一水平</b>，
+            之后的差异更多来自气象年景而不是治理力度。
+          </p>
+        </div>
+      </header>
+      <div class="two">
+        <div class="plate reveal">
+          <header><h3>重点区域年均浓度</h3><span class="meta">城市均值近似区域均值</span></header>
+          <div class="body">
+            <div class="legend" id="regionLegend"></div>
+            <div class="chart" id="regionChart"></div>
+          </div>
+        </div>
+        <div class="plate reveal">
+          <header><h3>单城年均序列</h3>
+            <span class="meta" id="cityMeta">—</span></header>
+          <div class="body">
+            <div class="controls">
+              <div class="field">
+                <label for="cityPick">城市</label>
+                <select id="cityPick"></select>
+              </div>
+            </div>
+            <div class="chart" id="cityChart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 城市 -->
+    <section id="cities" aria-labelledby="h-cities">
+      <header>
+        <div>
+          <h2 id="h-cities">排名与覆盖率</h2>
+          <p class="lede">
+            排名只统计当年有效天数 ≥ 330 天的城市，避免新加入站点拉低均值；
+            右侧覆盖率表说明哪些年份适合做跨年比较。
+          </p>
+        </div>
+      </header>
+      <div class="two">
+        <div class="plate reveal">
+          <header>
+            <h3 id="rankTitle">浓度排名</h3>
+            <div class="controls" style="margin:0">
+              <div class="field">
+                <label for="rankOrder">排序</label>
+                <select id="rankOrder">
+                  <option value="worst">最高</option>
+                  <option value="best">最低</option>
+                </select>
+              </div>
+            </div>
+          </header>
+          <div class="body">
+            <table id="rankTable">
+              <thead>
+                <tr><th>城市</th><th class="n" id="rankTh">年均浓度</th><th class="n">有效天数</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <p class="note" id="rankNote"></p>
+          </div>
+        </div>
+        <div class="plate reveal">
+          <header><h3>逐年数据覆盖率</h3><span class="meta">有效观测 / 应有观测</span></header>
+          <div class="body">
+            <table id="covTable">
+              <thead><tr><th>年份</th><th class="n">城市数</th><th>有效率</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p class="note">
+              2014 年从 5 月起算；2026 年为 1–11 月。2022 年后新并入的站点多，有效率下降到 0.80–0.90，
+              跨年比较时建议固定 2021 年已存在的城市样本。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 判定 -->
+    <section id="verdict" aria-labelledby="h-verdict">
+      <header>
+        <div>
+          <h2 id="h-verdict">两个判定，可以当场复核</h2>
+          <p class="lede">
+            下面每个数字都来自这个看板背后的同一张表；点「计算」会重新跑一遍事件研究，
+            不是写死的结论。
+          </p>
+        </div>
+      </header>
+      <div class="verdict">
+        <div class="plate reveal">
+          <header><h3>判定一 · 封控对武汉空气的差异化效应</h3>
+            <span class="meta">PM2.5 · 事件 2020-01-23</span></header>
+          <div class="body">
+            <div class="controls">
+              <div class="field"><label for="didCity">处理城市</label><input id="didCity" value="武汉" style="width:96px"></div>
+              <div class="field"><label for="didDate">事件日</label><input type="date" id="didDate" value="2020-01-23"></div>
+              <div class="field"><label for="didPre">前窗</label><input type="number" id="didPre" value="30" min="7" max="90" style="width:64px"></div>
+              <div class="field"><label for="didPost">后窗</label><input type="number" id="didPost" value="30" min="7" max="90" style="width:64px"></div>
+              <div class="field"><label for="didMode">口径</label>
+                <select id="didMode">
+                  <option value="single">单年 DID</option>
+                  <option value="yoy" selected>同比 2019</option>
+                </select>
+              </div>
+              <button class="btn" id="didRun">计算</button>
+            </div>
+            <div id="didOut" class="loading">点「计算」后显示结果</div>
+          </div>
+        </div>
+        <div class="plate reveal">
+          <header><h3>判定二 · 同一事件的六种切法</h3><span class="meta">敏感性检验</span></header>
+          <div class="body">
+            <table>
+              <thead><tr><th>基年 / 对齐</th><th class="n">YoY-DID</th><th class="n">95%CI</th><th class="n">p</th></tr></thead>
+              <tbody>
+                <tr><td class="name">2017 · 春节对齐</td><td class="n">−11.1</td><td class="n">[−12.5, −9.7]</td><td class="n">0.42</td></tr>
+                <tr><td class="name">2018 · 春节对齐</td><td class="n">+11.8</td><td class="n">[+8.9, +14.5]</td><td class="n">0.59</td></tr>
+                <tr><td class="name">2019 · 春节对齐</td><td class="n" style="color:var(--verm);font-weight:600">+21.2</td><td class="n">[+18.7, +23.1]</td><td class="n">0.32</td></tr>
+                <tr><td class="name">2017 · 日历对齐</td><td class="n">−8.4</td><td class="n">[−10.6, −6.2]</td><td class="n">0.54</td></tr>
+                <tr><td class="name">2018 · 日历对齐</td><td class="n">+10.2</td><td class="n">[+7.9, +12.2]</td><td class="n">0.43</td></tr>
+                <tr><td class="name">2019 · 日历对齐</td><td class="n">−1.7</td><td class="n">[−4.3, +0.9]</td><td class="n">0.93</td></tr>
+              </tbody>
+            </table>
+            <p class="note">
+              六种切法里 0/6 通过安慰剂；改一个基年符号就翻，数值范围跨越 32 个单位。
+              这不是估计不精，是设计在这个观测面上识别不出事件特异性效应。
+            </p>
+            <div class="stamp reveal" id="stamp" aria-label="判定结论：不可识别">
+              <span class="in">不可识别<small>NOT IDENTIFIED · 2026.12</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 逐时 -->
+    <section id="hourly" aria-labelledby="h-hourly">
+      <header>
+        <div>
+          <h2 id="h-hourly">一天之内的形状</h2>
+          <p class="lede">
+            实线是所选日期的 24 小时记录，虚线是该城全年的日变化均值。
+            <b>两条线之间的距离，比单看一个日均值更能说明当天处在什么状态。</b>
+          </p>
+        </div>
+        <div class="gauge" id="hourGauge">
+          <div class="v" id="hourGaugeV">—</div>
+          <div class="k">达标小时 / 24</div>
+          <div class="bar"><i id="hourGaugeBar" style="width:0"></i></div>
+        </div>
+      </header>
+      <div class="plate reveal">
+        <header><h3>逐小时浓度</h3><span class="meta" id="hourMeta">—</span></header>
+        <div class="body">
+          <div class="controls">
+            <div class="field"><label for="hourCity">城市</label><select id="hourCity"></select></div>
+            <div class="field"><label for="hourDate">日期</label><input type="date" id="hourDate"></div>
+            <button class="btn" id="hourRun">查看</button>
+          </div>
+          <div class="chart" id="hourChart"><p class="loading">选择城市和日期后显示曲线</p></div>
+          <table style="margin-top:16px">
+            <thead><tr><th>当日峰值</th><th>当日最低</th><th>日均</th><th>缺失小时</th></tr></thead>
+            <tbody id="hourStats"><tr><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 预报 -->
+    <section id="forecast" aria-labelledby="h-forecast">
+      <header>
+        <div>
+          <h2 id="h-forecast">未来 24 小时</h2>
+          <p class="lede">
+            LightGBM 逐小时递推，只用浓度自身的滞后项与全国锚点，不引入气象数据。
+            <b>与"保持现状"基线相比，它只解释了不到三成的误差改善</b>——这是方法诚实的价格，
+            不是调参失败。
+          </p>
+        </div>
+        <div class="gauge" id="fcGauge">
+          <div class="v" id="fcGaugeV">—</div>
+          <div class="k">预测达标小时 / 24</div>
+          <div class="bar"><i id="fcGaugeBar" style="width:0"></i></div>
+        </div>
+      </header>
+      <div class="plate reveal">
+        <header><h3>24 小时预测与持续性基线</h3><span class="meta" id="fcMeta">—</span></header>
+        <div class="body">
+          <div class="controls">
+            <div class="field"><label for="fcCity">城市</label><select id="fcCity"></select></div>
+            <button class="btn" id="fcRun">预测</button>
+          </div>
+          <div class="chart" id="fcChart"><p class="loading">选择城市后点「预测」</p></div>
+          <table style="margin-top:16px">
+            <thead><tr><th>起点实测</th><th>未来峰值</th><th>未来最低</th><th>相对持续性 skill</th><th>回测 R²</th></tr></thead>
+            <tbody id="fcStats"><tr><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr></tbody>
+          </table>
+          <p class="note" id="fcNote">模型文件由 scripts/12_train_model.py 生成；缺失时接口返回 503。</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="provenance">
+      <b>数据</b> 全国城市空气质量实时发布（quotsoft.net 镜像）· 2014-05-13 至 <span id="provEnd">—</span> ·
+      小时观测 <span id="provObs">—</span> · 城市-日 <span id="provDay">—</span><br>
+      <b>口径</b> 有效观测 ≥16 小时计为城市-日有效；年均值仅用有效城市-日；覆盖率为有效观测 / 应有观测。<br>
+      <b>记录号</b> <span id="provRec">—</span> · 生成于 <span id="provTs">—</span>
+    </p>
+  </main>
+</div>
+
+<script src="js/api.js?v=6"></script>
+<script src="js/charts.js?v=6"></script>
+<script src="js/app.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+  ok  1440: no failed responses
+  ok  1440: every request is local (fully self-contained)
+  asset audit: {'plate': {'src': 'http://127.0.0.1:8077/assets/map/map-plate-world-ink-1440x900.webp', 'w': 1440, 'h': 900}, 'dplate': {'src': 'http://127.0.0.1:8077/assets/map/map-plate-world-ink-2880x1800.webp', 'w': 2880}, 'inter': True, 'noto': True, 'links': ['#ov', './index.html', 'ledger.html', 'ledger.html', 'ledger.html']}
+  ok  map plate loaded at high resolution
+  ok  detail plate preloaded from local asset
+  ok  Inter + Noto Sans SC loaded
+  ok  no page errors
+  ok  desktop still is exactly viewport, no page scroll
+  ok  link responds 200: ./index.html
+  ok  link responds 200: ledger.html
+  ok  link responds 200: ledger.html
+  ok  link responds 200: ledger.html
+  ok  390: no failed responses / page errors
+  copied qa-1440-final.png -> docs/lanxu-desktop.png
+  copied qa-1440-detail-final.png -> docs/lanxu-detail.png
+  copied qa-1440-reviewed-final.png -> docs/lanxu-reviewed.png
+  copied qa-1440-alerts-final.png -> docs/lanxu-alerts.png
+  copied qa-1440-overview-final.png -> docs/lanxu-overview.png
+  copied qa-1440-method-final.png -> docs/lanxu-method.png
+  copied qa-1440-rail-hover-final.png -> docs/lanxu-rail-hover.png
+  copied qa-390-final.png -> docs/lanxu-mobile.png
+  copied qa-390-final-full.png -> docs/lanxu-mobile-full.png
+  copied qa-390-detail-final.png -> docs/lanxu-mobile-detail.png
+
+RESULT: 12 passed, 0 failed

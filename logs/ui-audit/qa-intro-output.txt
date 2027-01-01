@@ -1,0 +1,53 @@
+
+== A. 1440×900 normal-motion opening sequence ==
+  first frame: {'intro': True, 'inert': True, 'ov': '0', 'plate': '0', 'animations': 0, 'good': '0.0%', 'scroll': [1440, 900]}
+  ok  intro class present on first frame
+  ok  app is inert while intro is pending
+  ok  pre-state hides cards & plate
+  ok  intro animations actually start (fonts + plate ready)
+  intro running: {'intro': True, 'inert': True, 'anims': 116, 'good': '0.0%', 'ov': '0', 'ttip': '0'}
+  intro mid: {'intro': False, 'good': '95.2%', 'donut': '16', 'ttip': '1', 'animations': 3}
+  intro settled: {'intro': False, 'inert': False, 'good': '95.2%', 'donut': '16', 'ttipText': '1月 · 71.8 AQI', 'ttipVis': 'visible', 'ttipOp': '1', 'ov': '1', 'plate': '1', 'introAnims': 0, 'running': 3, 'barsOn': True, 'sel': '0', 'center': 'BODY'}
+  ok  samples captured the intro start → run → settle arc
+  ok  many intro animations were running at once (≥20)
+  ok  app stayed inert throughout every intro sample
+  ok  intro mid-state was captured while counts were still climbing
+  first sample t=118 ms; settled at t=1955 ms (sampled delta=1837 ms)
+  ok  opening sequence settles ~1.6–2.6 s after first paint
+  ok  animations were running before the class was removed
+  ok  good-rate count animates through intermediate values
+  ok  donut total counts through intermediate values
+  ok  intro class removed & app no longer inert
+  ok  settled final counts: 95.2% and 16
+  ok  settled tooltip is visible and reads Jan
+  ok  settled cards & plate are fully opaque
+  ok  intro animations do not linger after settling
+  ok  final baseline bar exists, Jan on
+  ok  no page errors during intro
+  ok  no console errors during intro
+  ok  a second load replays the intro and settles identically
+
+== B. 1440×900 prefers-reduced-motion: reduce ==
+  reduced first paint: {'reduce': True, 'intro': False, 'inert': False, 'anims': 0, 'animCalls': 0, 'good': '95.2%', 'donut': '16', 'ttip': '1月 · 71.8 AQI', 'ttipOp': '1', 'barsFilled': 12, 'ov': '1', 'plate': '1', 'ovMeta': '全国 334 城 · 12.11', 'goDone': False, 'sw': 1440, 'sh': 900}
+  ok  reduced-motion media query is active
+  ok  reduced motion: intro skipped, app usable immediately
+  ok  reduced motion: zero WAAPI calls / zero running animations
+  ok  reduced motion: final counts, tooltip, cards, plate already set
+  ok  reduced motion: bars are at full height (no scaleY(0))
+  ok  reduced motion: detail opens at once (no fade)
+  reduced review immediate: {'prog': '75%', 'step': '3 / 4', 'segs': 3, 'meta': '已研判 1 城', 'done': True, 'goB': '研判完成 · 3 / 4', 'animCalls': 0, 'anims': 0}
+  ok  reduced motion: Start-picking chain applies end values immediately
+  ok  reduced motion: new 值班组 message replaces last row with no animation
+  ok  reduced motion: review creates zero animations
+  ok  reduced motion: no page errors
+
+== C. 390×844 prefers-reduced-motion ==
+  ok  390 reduced: intro skipped, zero animations
+  ok  390 reduced: final state set, no horizontal overflow
+
+== D. 390×844 normal-motion opening sequence ==
+  ok  390 normal: intro starts with app inert
+  ok  390 normal: intro settles to the same final state, no overflow
+  ok  390 normal: no page errors
+
+RESULT: 36 passed, 0 failed

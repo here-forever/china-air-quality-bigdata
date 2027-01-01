@@ -1,0 +1,97 @@
+
+== M1. 390×844 first paint & layout ==
+  ok  390: no horizontal overflow
+  ok  390: page scrolls vertically
+  ok  390: map is 390 wide, ~490 tall, top-anchored
+  ok  390: card order overview→wo→comp→trend→feed
+  ok  390: cards full column width (366) at x=12
+  ok  390: no card overlap & gap ≥10px
+  ok  390: overview starts just below map
+  ok  390: dock is a centred fixed bar inside the viewport
+  ok  390: 6 dock buttons, each 46×46, all inside rail
+  ok  390: layer chips sit 74px above the map bottom
+  ok  390: 3 block pins, pills inside map & not clipped
+  ok  390: last feed card clears dock area (bottom padding)
+  ok  390: no visible text under 11px
+  ok  390: desktop search pill & wordmark suffix hidden
+
+== M2. 390: detail sheet, hidden chips, review chain ==
+  ok  390: detail opens inside the map
+  ok  390: detail sheet stays inside map with 300px max width
+  ok  390: detail sheet is not taller than the map (no hidden content)
+  ok  390: go button 42px tall, fully inside detail
+  ok  390: all points across #go hit the button (chips do not cover it)
+  ok  390: layer chips are hidden while the city sheet is open
+  ok  390: previously covered left edge now hit-tests to the go button, not chips
+  ok  390: detail shows city grade, AQI, sub-indexes & action
+  ok  390: tapping empty map closes detail & restores chips
+  ok  390: 汕尾 pin opens its own sheet
+  ok  390: Escape closes the mobile sheet
+  ok  390: review completes to end state
+  ok  390: review button becomes done label & aria-disabled
+  ok  390: mobile feed prepends Crew row, trims to 3
+  ok  390: close button closes sheet
+
+== M3. 390: mobile search dialog ==
+  ok  390: mobile search icon visible
+  ok  390: search dialog opens and fits viewport
+  ok  390: search input is focused
+  ok  390: typing 河南 yields results
+  ok  390: search result panel fits inside dialog width
+  ok  390: picking a result closes dialog, scrolls to map, opens detail
+  ok  390: after search-open the layer chips hide again
+  ok  390: Escape closes searched city sheet
+
+== M4. 390: bell, alerts dialog, dock ==
+  ok  390: alerts dialog opens & fits viewport
+  ok  390: alerts list has 16 rows and the scrollable list lives inside dialog
+  ok  390: alerts row does not overflow dialog
+  ok  390: alert row jumps to top, opens 石河子 sheet & closes dialog
+  ok  390: dock bell opens alerts from scrolled position
+  ok  390: Escape closes alerts
+
+== M5. 390: chart read & hover ==
+  ok  390: baseline after review = Dec (latest month)
+  ok  390: tooltip fits inside the trend card
+  ok  390: tooltip does not overlap the metric controls
+  ok  390: 12 month labels are rendered, short & non-overlapping
+  ok  390: month suffix is hidden, labels stay inside the frame (350px grid)
+  ok  390: labels are exactly 11px
+  ok  390: bar hover moves highlight + tooltip to Feb
+  ok  390: leaving chart restores Dec baseline
+  ok  390: metric menu fits viewport
+  ok  390: metric switches to PM2.5 and tooltip resets to baseline (Dec)
+  ok  390: metric switches to good rate
+  ok  390: back to AQI / Dec baseline
+
+== M6. 390: legend jump scrolls back to the map sheet ==
+  ok  390: legend pick opens detail & scrolls to map
+
+== M7. 390: overview & method dialogs fit ==
+  ok  390: overview dialog opens & stays in viewport
+  ok  390: overview dialog body not clipped horizontally
+  ok  390: grade legend labels stay on one line
+  ok  390: profile menu fits viewport
+  ok  390: method dialog opens & fits viewport
+  ok  390: no page errors
+  ok  390: no console errors
+
+== T1. 768×1024 tablet ==
+  ok  768: no horizontal overflow
+  ok  768: map 768×520 with cards centred in 600px column
+  ok  768: cards centred at x=84, width 600
+  ok  768: tablet card order intact
+  ok  768: dock centred & inside viewport
+  ok  768: no visible text under 11px
+  ok  768: detail sheet 300px wide, centred, inside map
+  ok  768: detail trend line wraps fully (no ellipsis / clipped data)
+  ok  768: chips hidden & #go is clickable across its width
+  ok  768: no page errors
+
+== N1. 360×800 narrow ==
+  ok  360: no horizontal overflow
+  ok  360: map, dock and chips fit
+  ok  360: no visible text under 11px
+  ok  360: detail sheet fits map & go button accessible
+
+RESULT: 77 passed, 0 failed

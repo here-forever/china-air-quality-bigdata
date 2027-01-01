@@ -1,0 +1,62 @@
+# ---- 大数据产物：体积大、可由 README §2 的脚本重建，不进版本库 ----
+data/raw/
+data/parquet/
+data/airq.duckdb
+data/airq.duckdb.wal
+data/lanxu_ops.sqlite3*
+data/tmp/
+# 地理底图只入库 API 真正读取的三个离线文件（其余为构建缓存，可由 13_build_geo.py 重建）
+data/geo/*
+!data/geo/china.json
+!data/geo/provinces.json
+!data/geo/city_geo.json
+
+# ---- 本地运行 / 过程记录：不随仓库分发 ----
+logs/*
+!logs/ui-audit/
+logs/ui-audit/*
+# 仅保留精选 QA 证据（其余为过程截图、浏览器缓存、探针与计划草稿）
+!logs/ui-audit/qa_common.py
+!logs/ui-audit/qa_interactions.py
+!logs/ui-audit/qa_mobile.py
+!logs/ui-audit/qa_intro_motion.py
+!logs/ui-audit/qa_placement.py
+!logs/ui-audit/qa_capture.py
+!logs/ui-audit/qa_wash.py
+!logs/ui-audit/qa_phase2.py
+!logs/ui-audit/qa_pan.py
+!logs/ui-audit/qa_zoom.py
+!logs/ui-audit/qa-interactions-output.txt
+!logs/ui-audit/qa-mobile-output.txt
+!logs/ui-audit/qa-intro-output.txt
+!logs/ui-audit/qa-placement-output.txt
+!logs/ui-audit/qa-capture-output.txt
+!logs/ui-audit/qa-wash-output.txt
+!logs/ui-audit/qa-phase2-output.txt
+!logs/ui-audit/qa-pan-output.txt
+!logs/ui-audit/qa-zoom-output.txt
+!logs/ui-audit/qa-review-timeline.json
+!logs/ui-audit/qa-brief-download.md
+!logs/ui-audit/asset-notes.md
+!logs/ui-audit/map-asset-notes.md
+# 设计调研与 AI skill 调查产物（仅本地参考）
+.impeccable/
+
+# ---- Python / 工具链 ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- 报告与桌面中间产物 ----
+*.docx
+*.pdf
+!docs/**/*.pdf
+results/*.log

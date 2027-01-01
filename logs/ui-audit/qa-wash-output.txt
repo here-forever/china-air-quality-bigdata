@@ -1,0 +1,21 @@
+  wash: {'w': 960, 'h': 600, 'opacity': '1', 'cls': 'wash', 'painted': 66380, 'maxA': 242, 'coverage': 0.11524305555555556, 'washOn': True, 'pressed': 'true'}
+  ok  浓度场 canvas is real raster data (960×600)
+  ok  浓度场 covers a meaningful part of China, not a few specks
+  ok  浓度场 has soft alpha haze (max alpha < 255, no hard solid fill)
+  ok  浓度场 is ON and aria-pressed at first load
+  ok  canvas is visible (opacity 1)
+  ok  no page errors before toggle
+  after toggle: {'cls': 'wash off', 'op': '0', 'on': False, 'pressed': 'false'}
+  ok  clicking 浓度场 turns it OFF (class, opacity, aria)
+  map pixels changed when wash toggled: 99291 / 371300 (26.7%)
+  ok  浓度场 toggle changes the map visibly (>8% of map crop)
+  ok  turning 省界 OFF does not remove 浓度场
+  ok  浓度场 can be turned back ON and both layers restore
+  ok  re-enabled field matches the first render (same deterministic field)
+  ok  390: wash canvas renders the same field
+  390 map pixels changed: 116868 / 514800 (22.7%)
+  ok  390: 浓度场 toggle visibly changes the map
+  ok  390: no page errors with wash
+  ok  reduced motion: wash still rendered, intro skipped
+
+RESULT: 15 passed, 0 failed

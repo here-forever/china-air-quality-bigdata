@@ -1,0 +1,114 @@
+  [ops] reset -> {'ok': True, 'cleared': 0}
+
+== 1. Home frame (1440×900, ?still) ==
+  home: 24.21 50.86 | world [-105, -30, 1594, 1032]
+  ok  1440 home pan is anchored on 石河子 (mx≈24.21, my≈50.86)
+  ok  1440 home world still covers the viewport
+  ok  石河子 anchor rests at the old 1440×900 spot (585.5, 167.4)
+  ok  北京 pin is still inside the 1440×900 viewport after zoom
+  ok  汕尾 pin is still inside the 1440×900 viewport after zoom
+  ok  reset chip is hidden at home and chips stay at the original slot
+  ok  desktop drag hint is visible with its own copy, inside the map
+  ok  no page errors / no page scroll at home
+
+== 2. Detail follows the pin, lands clean, reset restores ==
+  ok  detail opens on 石河子 at the zoomed home frame without overlaps
+  mid drag: world -70.0 -25.0 detail -70 -25
+  ok  drag left/up pans the world by the pointer delta (-70, -25)
+  ok  an open detail card follows its pin 1:1 while dragging
+  ok  map carries the dragging state (cursor) while the pinch is held
+  ok  slow release lands at the dragged spot and keeps the card open
+  ok  after release the detail re-solves to a collision-free spot inside the viewport
+  ok  release clears the dragging class and shows the reset chip above the layers
+  ok  reset chip is fully visible, inside the viewport, and has no .on class
+  ok  map still covers the viewport after a bounded drag
+  ok  hint fades away once the map has been touched
+  ok  dragging inside the detail card does not pan the map or close the card
+  ok  reset in ?still is instant: home in the same turn, no .settling class
+  ok  reset returns to the anchored home and hides the reset chip
+  ok  reset while open keeps detail open and clear; 石河子 anchor is back at 585.5,167.4
+
+== 3. Pan bounds — never expose the map background ==
+  max pan: 129.59 80.99 world [-0.0, -0.0, 1699.2, 1062.0]
+  ok  drag far right/down clamps at (+129.59, +80.99) on 1440×900
+  ok  at the max bound the world edges still cover all four sides
+  ok  clamping never hides the reset chip or pushes it off-screen
+  min pan: -129.59 -80.99 world [-259.2, -162.0, 1440.0, 900.0]
+  ok  drag far left/up clamps at (−129.59, −80.99)
+  ok  at the min bound the world edges still cover all four sides
+  ok  reset after bounds returns to home
+
+== 4. A drag that starts on a pin pans, never "clicks" the pin ==
+  ok  dragging from a pin pans the map but leaves the detail closed
+  ok  a plain click right after a drag opens 北京 normally
+  ok  the dragged view keeps the open detail clear of chrome, cards, chips, rail and other pins
+
+== 5. Keyboard pan & Home ==
+  ok  Shift+ArrowRight moves exactly 96 px and reveals reset
+  ok  ArrowDown moves 48 px down and clamps at the bottom bound (80.99)
+  ok  Home returns to the anchored frame, hides reset, and keeps map focus
+  ok  arrow pans while the detail is open; card re-solves without collisions
+  ok  Home while open restores home and a clean detail placement
+
+== 6. Double-click reset & drag exclusions ==
+  ok  map is panned before the double-click test
+  ok  double-clicking blank map resets to home and hides the reset chip
+  ok  a drag starting on the top card never pans the map
+  ok  a drag starting on the search pill never pans the map
+  ok  a drag starting on the rail never pans the map
+  ok  a drag starting on the bottom chart never pans the map
+  ok  a drag starting on the layer chip never pans the map
+
+== 7. Resize at 1280×800 ==
+  ok  after resize while panned the world still covers the reduced viewport
+  ok  resize keeps the view panned with reset available
+  ok  at 1280×800 reset lands on the recomputed cover home (21.52, 45.21)
+  ok  1280×800 home keeps 石河子 at the old spot (520.4, 148.2)
+  ok  detail at 1280×800 after reset is open, in view and collision-free
+  ok  resizing back recomputes home for 1440×900 and keeps detail clear
+  ok  no page errors accumulated in the desktop pan session
+
+== 8. Bounded glide (normal motion) & no glide in reduced motion ==
+  glide: release→+30ms -129.6 0.2 → settled -129.6 -81.0
+  ok  a quick flick keeps gliding after release (bounded inertia)
+  ok  the glide settles inside the cover bounds with no exposed edge
+  ok  the glide ends without leaving dragging/settling classes behind
+  ok  reset on the normal page animates and lands back at home+chips slot
+  ok  normal-motion session has no page errors
+  ok  reduced motion: intro skipped and a quick drag stops exactly at release (no glide)
+  ok  reduced motion: Home resets instantly with no settling class
+  ok  reduced-motion session has no page errors
+
+== 9. Mobile 390×844: touch pan, vertical scroll, tap after pan ==
+  mobile home: -33.83 27.66 | anchor [74.8, 91.0] | map [0, 0, 390, 490]
+  ok  390 home pan is the mobile cover anchor (−33.83, 27.66)
+  ok  390 home world covers the map box exactly (no exposed band)
+  ok  390 home keeps 石河子 where the old mobile crop put it (74.9, 91.0)
+  ok  390 hint uses its mobile copy, fits in-map and clears the chip row
+  ok  390 initial reset chip is hidden and only 2 layer chips are lit
+  after horizontal swipe: -173.8 27.7 scrollY 0
+  ok  a horizontal touch swipe pans the world by ~−140 px
+  ok  the horizontal swipe does not scroll the page
+  ok  panning reveals reset (3 visible chips in one row, all inside 390)
+  ok  the three-chip row stays within the 390 viewport and above the map bottom
+  ok  mobile touch swipe also fades the hint
+  ok  tapping 复位视图 returns to the anchored mobile home and hides itself
+  after vertical swipe: scrollY 308 mx -33.8
+  ok  a vertical touch swipe scrolls the page (pan-y) and leaves the map at home
+  ok  tap on 北京 after the pan still opens its sheet inside the map box
+  ok  open sheet hides the layer/reset chips and the drag hint on mobile
+  ok  touch-dragging with the sheet open pans the map and keeps the sheet anchored, in the map
+  ok  closing the sheet reveals the reset chip (view is still panned)
+  ok  mobile reset after closing the sheet returns home
+  ok  no page/console errors in the mobile pan session
+
+== 10. Tablet 768×1024 ==
+  ok  768 home world covers the 768×520 map box
+  ok  768 home keeps 石河子 at its old tablet spot (256.4, 96.7)
+  ok  768 hint uses the touch copy and reset is hidden at home
+  ok  tablet pan works with the mouse and clamps at its smaller cover bound (−106.88)
+  ok  tablet reset returns to the same anchored home
+  ok  tablet session has no page errors
+  [ops] reset -> {'ok': True, 'cleared': 0}
+
+RESULT: 82 passed, 0 failed

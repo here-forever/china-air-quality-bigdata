@@ -1,0 +1,18 @@
+  石河子 -> [610, 230, 262, 346] overlaps: []
+  ok  石河子: detail open for the clicked pin
+  ok  石河子: detail inside the 1440×900 viewport
+  ok  石河子: detail covers no chrome, card, chip, rail or other pin
+  ok  石河子: detail leaves the search field clear
+  ok  石河子: detail no longer covers the other-city pins
+  北京 -> [1065, 76, 262, 346] overlaps: []
+  ok  北京: detail open for the clicked pin
+  ok  北京: detail inside the 1440×900 viewport
+  ok  北京: detail covers no chrome, card, chip, rail or other pin
+  汕尾 -> [1052, 76, 262, 346] overlaps: []
+  ok  汕尾: detail open for the clicked pin
+  ok  汕尾: detail inside the 1440×900 viewport
+  ok  汕尾: detail covers no chrome, card, chip, rail or other pin
+  ok  1280×800: resized detail still clear and inside viewport
+  ok  Escape still closes after resize
+
+RESULT: 13 passed, 0 failed

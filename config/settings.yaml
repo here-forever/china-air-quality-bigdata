@@ -1,0 +1,70 @@
+# 全局配置：路径、数据源、实验参数
+# 修改后无需改代码，所有脚本通过 airq.config.load_settings() 读取
+
+project:
+  name: china-air-quality-bigdata
+  timezone: Asia/Shanghai
+  seed: 42
+
+source:
+  base_url: https://quotsoft.net/air/data
+  city_template: china_cities_{date}.csv
+  site_template: china_sites_{date}.csv
+  start_date: "2014-05-13"      # 数据首日（实测）
+  end_date: null                # null = 昨天（按 Asia/Shanghai）
+  concurrency: 6                # 并发下载线程数
+  retries: 3
+  timeout_sec: 60
+  politeness_ms: 40             # 每次请求后休眠，避免压垮源站
+
+paths:
+  raw: data/raw                 # ODS：原始 CSV（gzip）
+  parquet: data/parquet         # DWD：长表 parquet
+  sample: data/sample           # 随仓库提交的样本（可复现）
+  results: results
+  manifest: data/raw/_manifest.csv
+  coverage: data/raw/_coverage.csv
+
+quality:
+  min_valid_ratio: 0.75         # 城市-日有效值占比低于该阈值则标记为"不可用"
+  max_outlier_sigma: 6.0
+  min_relative_deviation: 0.25  # 离群还需满足：偏离城市中位数 25% 以上
+  # 物理上不可能出现的极值（HJ633 量级上限），越界即异常
+  physical_bounds:
+    AQI: [0, 500]
+    PM2.5: [0, 1000]
+    PM2.5_24h: [0, 1000]
+    PM10: [0, 2000]
+    PM10_24h: [0, 2000]
+    SO2: [0, 3000]
+    SO2_24h: [0, 3000]
+    NO2: [0, 2000]
+    NO2_24h: [0, 2000]
+    O3: [0, 1500]
+    O3_24h: [0, 1500]
+    O3_8h: [0, 1500]
+    O3_8h_24h: [0, 1500]
+    CO: [0, 60]
+    CO_24h: [0, 60]
+
+impute:
+  short_gap_hours: 3            # 短缺口判定阈值
+  max_gap_hours: 72             # 超过则不插补，直接置空
+  holdout_ratio: 0.10           # 掩蔽比例用于评估插补质量
+  seed: 42
+
+predict:
+  target: PM2.5                 # 预测目标污染物
+  horizon_hours: 24             # 预测未来 24 小时
+  lags: [1, 2, 3, 6, 12, 24]
+  rolling: [3, 6, 24]
+  test_days: 180                # 留出最近 180 天做测试
+  seed: 42
+
+did:
+  event_date: "2020-01-23"      # 自然实验：武汉封城（可改）
+  pre_days: 30
+  post_days: 30
+  control: regional_median      # 对照组构造方式
+  bootstrap: 1000
+  seed: 42

@@ -1,0 +1,153 @@
+== P0. clean state, empty ledger, city file entry from the profile menu ==
+  [ops] reset -> {'ok': True, 'cleared': 1}
+  ok   page loaded in still mode with no page errors
+  ok   fresh ledger is empty
+  ok   ledger badge is hidden when there are no records
+  ok   profile menu exposes ledger and city file
+  ok   empty ledger dialog opens
+  ok   empty ledger subtitle
+  ok   empty ledger gives a helpful state
+  ok   Escape closes the ledger
+  ok   city file can be opened from the profile menu
+  ok   year view renders 12 annual bars
+  ok   year view defaults to 2026 and has one selected bar
+  ok   year tooltip shows the AQI value
+  ok   Escape closes the city file
+
+== P1. review → brief validation → sign → download ==
+  ok   detail opens on the marked city
+  ok   detail has the city-file button
+  ok   go button starts as 开始研判
+  ok   review completes to awaiting-issue state
+  ok   awaiting review shows 75% / 3 of 4
+  ok   three work-order segments are filled
+  ok   review is persisted, not yet issued
+  ok   ledger badge shows 1 record
+  ok   go opens the duty brief
+  ok   brief is in 待签发 state
+  ok   brief prefills 4 source stats
+  ok   brief prefills the conclusion
+  ok   brief offers 5 measures with 3 preselected
+  ok   counter starts at prefill length
+  ok   short summary marks the counter
+  ok   short summary is rejected with a clear message
+  ok   rejected issue writes nothing
+  ok   unchecking all measures updates the count
+  ok   issuing without any measure is rejected
+  ok   still no issued order after validation errors
+  ok   checking two measures updates the count
+  ok   issue flips the brief to signed
+  ok   signed brief is read-only
+  ok   signed brief lists exactly the chosen measures
+  ok   signed brief exposes download and hides issue
+  ok   issued order is step 4 with the edited summary and 2 measures
+  ok   issued order has an issued_at timestamp and two events
+  ok   issued state updates the go action to 已签发 · 查看简报
+  ok   issued state fills 100% / 4 of 4 and all steps
+  ok   issued state marks the marker and updates the meta
+  ok   issued state adds a feed record
+  ok   Markdown download has a descriptive filename
+  ok   Markdown includes the signed summary and both measures
+  ok   Markdown carries snapshot, issuer and disclaimer
+  ok   closing the brief keeps the city detail open
+  ok   an issued city always reopens in read-only mode
+  ok   Escape closes the issued brief
+
+== P2. awaiting order survives a reload; second city stays awaiting ==
+  ok   reload restores the ledger badge
+  ok   reload meta reflects an issued record
+  ok   reload restores the issued order on the selected city
+  ok   reload marks the city as issued
+  ok   a second review keeps the issued city and adds an awaiting one
+  ok   ledger badge counts both records
+  ok   second city has its own pending brief
+  ok   pending brief contains only the review-ready event
+
+== P3. ledger rows, profile shortcuts and reload ==
+  ok   profile ledger badge mirrors the ledger
+  ok   ledger subtitle counts pending and issued
+  ok   ledger renders two rows and three stat tiles
+  ok   ledger rows carry city, status and AQI
+  ok   ledger row has a signed pill only for the issued record
+  ok   clicking an issued ledger row opens its signed brief
+  ok   ledger row navigation leaves detail closed
+  ok   clicking an awaiting ledger row opens its editable brief
+
+== P4. city file: year / PM2.5 / hour / prediction / keyboard ==
+  ok   detail city-file button opens the active city
+  ok   city-file subtitle carries snapshot context
+  ok   year view starts with AQI selected
+  ok   year chart shows 12 bars with non-zero drawn heights
+  ok   year y-axis labels are 100 / 66.7 / 33.3 / 0
+  ok   year x-axis shows the 12 year labels
+  ok   year stat cards show 2026, 12-year mean and best year
+  ok   hovering 2015 moves selection and tooltip
+  ok   PM2.5 switch redraws the chart and summary
+  ok   PM2.5 switch defaults to the latest year
+  ok   day tab renders two hourly charts
+  ok   day tab has 4 summary tiles
+  ok   actual and forecast summaries are populated
+  ok   day default selects 23:00 actual peak and 00:00 forecast peak
+  ok   day tooltips show 244.0 actual and 99.7 forecast
+  ok   day chart headings explain both panels
+  ok   forecast panel carries model provenance
+  ok   prediction bars use the forecast accent class
+  ok   hovering an hourly bar updates its tooltip
+  ok   keyboard End jumps to the last hourly bar
+  ok   keyboard Home jumps to the first hourly bar
+  ok   ArrowRight on the tablist switches back to day
+  ok   Home returns to the year tab
+  ok   closing the city file keeps the city detail open
+
+== P4.5 city file adapts to 13-year and 6-year histories ==
+  ok   北京: 13-year history renders 13 bars on one row
+  ok   北京: x-axis lists all 13 years 2014–2026
+  ok   北京: chart header and average say 13 years
+  ok   北京: footer follows the 2014–2026 span
+  ok   北京: default selection is 2026 and tooltip shows 48.9
+  ok   博尔塔拉: 6-year history renders 6 bars on one row
+  ok   博尔塔拉: x-axis lists 2021–2026 without empty years
+  ok   博尔塔拉: chart header and average say 6 years
+  ok   博尔塔拉: footer follows the 2021–2026 span
+
+== P5. city-file error and retry ==
+  ok   city-file series failure shows an error state with retry
+  ok   retry reloads the year chart after the API recovers
+
+== P6. rapid double issue is idempotent; reset clears all ==
+  [ops] reset -> {'ok': True, 'cleared': 2}
+  ok   double-clicking issue produces one issued order and one issued event
+  ok   issued event text carries the signed-brief message
+  [ops] reset -> {'ok': True, 'cleared': 1}
+  ok   reset brings the UI back to an empty ledger
+  ok   reset leaves no orders or events
+  ok   empty ledger state returns after reset
+
+== P7. 390 mobile: ledger + city file + signed brief fit inside the viewport ==
+  [ops] reset -> {'ok': True, 'cleared': 0}
+  ok   390: mobile detail opens from the map
+  ok   390: brief dialog fits inside the viewport
+  ok   390: brief body scrolls inside the dialog when needed
+  ok   390: brief footer action remains reachable after scrolling the body
+  ok   390: no horizontal page overflow after issuing
+  ok   390: city-file dialog fits inside the viewport
+  ok   390: city-file body scrolls independently
+  ok   390: year x-axis labels are thinned without overlap
+  ok   390: visible year labels do not overlap
+  ok   390: day tooltips stay within the dialog width
+  ok   390: ledger dialog fits inside the viewport
+  ok   390: ledger row is laid out without horizontal overflow
+  ok   390: no page-level horizontal overflow after all dialogs
+
+== P7.5 390 mobile: 13-year and 6-year histories keep labels readable ==
+  ok   390 北京: 13-year history shows 13 bars in one row
+  ok   390 北京: seven year labels are shown (2014→2026) without overlap
+  ok   390 北京: axis uses seven tracks and does not overflow
+  ok   390 博尔塔拉: 6-year chart shows six readable labels 2021–2026
+  ok   390 博尔塔拉: footer follows 2021–2026
+  ok   390: dynamic charts leave no horizontal page overflow
+  ok   390: no page errors in the mobile phase-2 flow
+  [ops] reset -> {'ok': True, 'cleared': 1}
+  ok   all phase-2 flows produced no page console errors
+
+RESULT: 127 passed, 0 failed

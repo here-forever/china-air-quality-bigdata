@@ -1,0 +1,158 @@
+
+== 1. initial state ==
+  ok  three markers
+  ok  selected marker = primary 石河子
+  ok  both chips pressed
+  ok  detail hidden
+  ok  overview populated
+  ok  workorder initial
+  ok  feed has 3 rows
+  ok  desktop scrollHeight=900
+
+== 2. marker / detail open-close ==
+  ok  detail opens
+  ok  marker aria-expanded true
+  ok  detail content
+  ok  detail trend note
+  ok  inside click does not close
+  ok  Escape closes detail
+  ok  focus returns to marker
+  ok  aria-expanded false after Esc
+  ok  outside click closes detail
+  ok  marker toggles detail closed
+  ok  other marker switches selected city
+  ok  only new marker expanded
+  ok  workorder follows selected city
+
+== 3. desktop search ==
+  ok  search opens on click
+  ok  province query returns results
+  ok  Enter opens picked city
+  ok  search panel hidden after pick
+  ok  province match present
+  ok  Esc closes non-featured city detail
+  ok  Esc does not leave stray search popup
+  ok  focus moved to search for non-featured city
+  ok  slash focuses search and opens results
+  ok  Esc hides search results
+
+== 4. alternate selection paths ==
+  ok  legend click opens a city in that group
+  ok  legend dims others
+  ok  comp undims when detail closes
+  ok  lollipop opens its city
+  ok  feed row opens its city
+  ok  city dot selects 成都
+
+== 5. rail hover / clicks ==
+  ok  rail collapsed width 63
+  ok  rail widens on hover to 196
+  ok  rail label fades in
+  ok  hover pill shown for hovered row
+  ok  rail layer action shows both layers
+  ok  rail city action focuses search & opens panel
+  ok  rail city row is active
+  ok  rail alerts opens accessible dialog
+  ok  alerts list has 16 rows
+  ok  alert row closes dialog and opens city
+  ok  rail data opens method dialog
+  ok  method dialog has real numbers
+  ok  Escape closes dialog
+  ok  rail overview resets primary & closed detail
+
+== 6. layer chips ==
+  ok  wash toggles off
+  ok  wash toggles on
+  ok  borders hide provinces
+  ok  borders show provinces
+
+== 7. dialogs: overview / alerts / method linking ==
+  ok  overview dialog opens
+  ok  overview dialog populated
+  ok  overview footer links to method dialog
+  ok  bell opens alerts
+  ok  backdrop click closes alerts
+  ok  view-all opens alerts
+  ok  close button closes alerts
+
+== 8. info popovers / profile menu ==
+  ok  info popover opens
+  ok  aria-expanded set on info trigger
+  ok  Esc closes info popover
+  ok  outside click closes info popover
+  ok  profile menu opens
+  ok  opening profile menu focuses first item
+  ok  arrowdown moves to next menu item
+  ok  arrowup returns to first item
+  ok  keyboard activates method from menu
+  ok  outside closes profile menu
+  ok  ledger link navigates
+
+== 9. monthly chart: hover, metric, limit ==
+  ok  initial highlight = Jan
+  ok  initial tooltip
+  ok  bar hover moves highlight to Feb
+  ok  bar hover updates tooltip
+  ok  tooltip sits above bar top
+  ok  leaving bars restores baseline
+  ok  metric menu opens
+  ok  metric switches to PM2.5
+  ok  PM2.5 tooltip
+  ok  PM2.5 y-axis adapts (0..80)
+  ok  PM2.5 has 12 bars
+  ok  PM2.5 limit line appears
+  ok  PM2.5 limit line at 75/80 of plot
+  ok  arrow opens metric menu and focuses selected
+  ok  keyboard selects 优良率
+  ok  good-rate tooltip
+  ok  good-rate y-axis 0..100
+  ok  limit label adapts to good-rate
+  ok  limit line hides
+  ok  focus bar moves highlight
+  ok  arrow moves focus/highlight to Dec
+  ok  Home moves to Jan
+  ok  back to AQI base = Jan
+
+== 10. review chain (normal motion, fresh page) ==
+  ok  normal page intro finishes and releases inert
+  ok  pre-review state open & 25%
+  samples: 133
+  ok  go enters busy state at once
+  ok  go busy label fades in with cross-slide
+  ok  meta still national before 300ms
+  ok  meta flips to 已研判 1 城 ≈300ms
+  ok  working label appears ≈1.25s
+  ok  second segment fills ≈1.7s
+  ok  progress counts mid-value 25→75
+  ok  3 / 4 + third step at ≈2.2s
+  ok  review row prepended ≈2.3s
+  ok  chain stages occur in spec order
+  ok  final sample state 75% / 3 of 4 / 3 segs
+  ok  final sample go label visible
+  ok  final sample meta = 已研判 1 城
+  ok  trend baseline moved to Dec
+  ok  review final progress 75%
+  ok  3 of 4 steps on
+  ok  3 filled segments
+  ok  go ends in done label
+  ok  new review row prepended and oldest removed
+  ok  feed trim to 3 rows
+  ok  second click is a no-op
+  ok  switching city selects 北京 and resets workorder
+  ok  mid-review switch selects 汕尾
+  ok  mid-review switch resets workorder
+  ok  mid-flight state had work underway
+  ok  cancelled review leaves no stray updates
+  ok  cancelled review added no feed row
+  ok  cancelled review restores trend baseline to Dec
+  ok  second city review completes
+  ok  second review feed first = 汕尾
+  ok  feed still 3 rows after 2 reviews
+  ok  汕尾 workorder now 75%
+
+== console / errors ==
+  ok  no page errors
+console: [] []
+  ok  no console errors
+
+RESULT: 132 passed, 0 failed

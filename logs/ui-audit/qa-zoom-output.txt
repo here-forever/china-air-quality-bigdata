@@ -1,0 +1,124 @@
+  [ops] reset -> {'ok': True, 'cleared': 0}
+
+== 1. Desktop 1440×900: home contract, control and hint ==
+  home {'z': 1.18, 'mx': 24.21, 'my': 50.86, 'pct': '100%', 'ctl': [1243, 408, 1355, 445], 'zoomInDis': False, 'zoomOutDis': False}
+  ok  1440 home: 100%, z=1.18, home pan 24.21 / 50.86, reset hidden
+  ok  home anchor for 石河子 is unchanged at 585.5, 167.4
+  ok  both zoom buttons are enabled at home; the group is visible and inside the map
+  ok  the zoom group does not overlap chrome, chips, rail, hint or a pin
+  ok  desktop hint copy now names wheel zoom and double-click reset
+  ok  the map label/group exposes zoom for assistive tech
+
+== 2. +/− ladder: 100 → 120 → 144 → 173 → 200; min 85; clamps; reset ==
+  ok  zoomIn → 120% with reset chip and has-reset on both chips and control
+  ok  zoomIn → 144% with reset chip and has-reset on both chips and control
+  ok  zoomIn → 173% with reset chip and has-reset on both chips and control
+  ok  zoomIn → 200% with reset chip and has-reset on both chips and control
+  ok  at 200% zoomIn is disabled and the view still covers the viewport
+  ok  clicking the disabled zoomIn cannot exceed 200%
+  ok  reset from 200% lands at 100%, home pan and hides reset
+  min 1 85% [0, 0, 1440, 900]
+  ok  zooming out stops at 85%: z=1.0, zoomOut disabled, world exactly 1440×900
+  ok  the 85% frame is still flagged away from home (reset visible)
+  ok  reset from 85% returns to the anchored 100% frame
+  ok  zoomIn before rail reset is 120%
+  ok  rail 总览 resets zoom + pan to the anchored home and hides reset
+  ok  rail hover hides the zoom stepper while the expanded rail is open
+  ok  desktop control returns and overlaps nothing once the rail collapses
+  ok  desktop zoom control session has no page errors
+
+== 3. Wheel zoom: focal anchor, ignored zones, Ctrl+wheel, clamp ==
+  wheel −300 → 122% z 1.4396 focal [0.5917, 0.4521]
+  ok  wheel −300 at (900,450) steps to 122% (factor cap 1.22)
+  ok  the map point under the cursor stays fixed through the wheel zoom
+  ok  the pin moved with the zoomed map (focal point, not the page centre)
+  ok  wheel zoom shows reset and marks the map panned
+  ok  wheel over overview card does not zoom the map
+  ok  wheel over rail does not zoom the map
+  ok  wheel over chips does not zoom the map
+  ok  wheel over brand/topbar does not zoom the map
+  ok  detail opens after the wheel zoom and is clear
+  ok  wheel inside the open detail card does not zoom
+  ctrl+wheel → 149% z 1.7563
+  ok  Ctrl+wheel zooms further and keeps its own focal point
+  ok  repeated large wheel deltas clamp at 200% and disable zoomIn
+  ok  reset after the huge wheel returns to 100%
+
+== 4. Keyboard +/− / 0 / Home and focus scoping ==
+  ok  map-focused "=" zooms in to 120%
+  ok  map-focused "-" zooms back to 100%
+  ok  "+" also zooms in to 120%
+  ok  "0" resets zoom and pan to home
+  ok  from home "-" reaches the 85% minimum
+  ok  Home from 85% restores 100% + home anchor
+  ok  typing "=" in the search field does not zoom the map
+  ok  "+" while focus is on the zoom control also zooms in once (120%)
+
+== 5. Detail follow/collision through zoom, resize, reset, dblclick ==
+  ok  detail at home is open, in view and clear of chrome, controls, hint and other pins
+  ok  zoomIn with the detail open keeps it open at 120% and still collision-free
+  ok  the open detail moved with its pin when zooming
+  ok  石河子 pin stays visible after the zoom
+  ok  second zoomIn (144%) keeps the card collision-free
+  ok  reset while zoomed+open lands at home with a clear, still-open detail
+  ok  wheel zoom with the detail open keeps it open, in view and collision-free
+  ok  北京 detail open and zoomed to 120% before double-click
+  ok  double-clicking blank map resets zoom to 100% and hides reset
+  ok  the blank-map click also follows the existing outside-click rule (detail closes)
+  ok  opening another pin while zoomed keeps the 120% frame (no implicit reset)
+  ok  resize 1100×760 keeps the 144% zoom and reset state
+  ok  after resize the open detail is in view and collision-free at 144%
+  ok  reset at 1100×760 returns to 100% and keeps the detail clear
+  ok  back at 1440×900 the home frame is restored
+  ok  desktop follow/resize session has no page errors
+
+== 6. Normal motion: animated +/−, reset animation, wheel and dblclick ==
+  animated zoom: 60ms z= 1.3623 → final 120% 1.416
+  ok  a normal-motion zoomIn animates (mid state 1.20–1.41) then settles at exactly 120%
+  ok  a normal-motion reset is an animated settle: mid state is not yet home, final is home with no settling
+  ok  normal-motion wheel (factor capped at 1.22/event) zooms to 122% and shows reset
+  ok  wheel zoom settles without a sticky settling class
+  ok  double-click resets the normal-motion map to 100% + home
+  ok  normal-motion zoom session has no page errors
+
+== 7. Reduced motion: zoom and reset apply instantly ==
+  ok  reduced motion: intro skipped before zoom test
+  ok  reduced motion: button zoom lands at 120% within 20 ms
+  ok  reduced motion: wheel zoom lands at 146% within 20 ms
+  ok  reduced motion: reset is instant (100%, home, reset hidden)
+  ok  reduced-motion zoom session has no page errors
+
+== 8. Mobile 390×844: zoom control, pinch, scroll isolation, detail ==
+  ok  390 home: 100%, reset hidden, control visible inside the map, clear of all pins/chips/hint
+  ok  mobile hint mentions dual-finger zoom and uses the touch copy
+  ok  tapping + on mobile steps to 120%, reveals reset and fades the hint
+  ok  mobile zoomed control stays clear of the three-chip row
+  ok  mobile control is still inside the 390 map after zoom
+  pinch: → 157% z 1.854 scrollY 0 focal [0.537, 0.453]
+  ok  two-finger pinch-out zooms the map to ~157% (z≈1.854)
+  ok  pinch shows reset, clears pinching and does not scroll the page
+  ok  pinch keeps the centre focal point steady
+  chips pinch point [91, 399.5, 101, 170]
+  ok  pinching over the layer chips does not zoom the map
+  vertical swipe: scrollY 200 z 1.18
+  ok  a one-finger vertical swipe still scrolls the page and leaves zoom at 100%
+  ok  390: tapping 北京 opens the sheet, hides the zoom control and layer chips
+  ok  pinching inside the open detail sheet does not zoom the map
+  pinch below the sheet with detail open → 171% 2.0229 open True
+  ok  pinching the map area outside the open sheet zooms (~170%) and keeps the sheet open
+  ok  closing the sheet reveals the zoom control and reset; the zoomed view is kept
+  ok  tapping 复位视图 after the pinch returns to 100% home
+  ok  mobile "−" from home reaches 85%
+  ok  mobile dock 总览 resets zoom to the anchored home
+  ok  mobile zoom session has no page/console errors
+
+== 9. Tablet 768×1024: control fits, buttons and reset ==
+  ok  768: control visible, in the map and clear of mark pills/chips/hint
+  ok  768: + steps to 120%, reveals reset and stays clear
+  ok  768: reset returns home
+  ok  768: − from home reaches 85% and covers the 768×520 map box
+  ok  768: reset from 85% returns home
+  ok  tablet zoom session has no page errors
+  [ops] reset -> {'ok': True, 'cleared': 0}
+
+RESULT: 93 passed, 0 failed

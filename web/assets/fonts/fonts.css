@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Lanxu / 岚序 — self-hosted typefaces
+   Link once from web/index.html (before your own stylesheet):
+
+     <link rel="stylesheet" href="assets/fonts/fonts.css">
+
+   Families: "Inter"  — Latin / numerals, variable wght 100–900 (48,368 B)
+             "Noto Sans SC" — Simplified Chinese UI text (+ punctuation, Latin,
+             digits, µg/m³, arrows, ≤ ≥ ≈ ℃, circled numbers …)
+
+   Both are SIL Open Font License 1.1 — see Inter-OFL.txt / NotoSansSC-OFL.txt.
+
+   THREE Noto files ship in this folder — read this before choosing:
+
+   A. noto-sans-sc-500.woff2        573,164 B (559.7 KiB)  ← ACTIVE BELOW
+      Static Medium (500), FULL coverage: 4,710 glyphs = 3,567 CJK + 1,143
+      punctuation / Latin / symbols. Smallest file, safest coverage. Chinese
+      text renders medium for every weight 400–700 (600–700 get synthesized
+      bold by the browser). Use this if you only need one Chinese weight or
+      want the 3,500-character set guaranteed.
+
+   B. noto-sans-sc-var-lite.woff2   681,576 B (665.6 KiB)  ← BEST FOR 300–700
+      True variable wght 300–700 (default 300, so always set font-weight).
+      2,200 CJK chosen as: every Chinese character currently used anywhere in
+      the repo (1,351 incl. dashboard copy, data, city/province names) + 2
+      curated extras (噶 霾) + 847 most frequent level-1 characters. Also
+      contains all 1,143 non-CJK glyphs (full punctuation/symbol set).
+      Covers 100% of current site text and 97.71% of level-1
+      jieba character-frequency mass; any other hanzi falls through to
+      "PingFang SC"/"Microsoft YaHei" in the stack. Best typographic result:
+      real 400 body, 500 labels, 600–700 display headings, under 700 KB.
+
+   C. noto-sans-sc-var.woff2       1,052,244 B (1,027.6 KiB)
+      True variable wght 300–700 with the full 3,567-character coverage.
+      Only pick this if you need real Chinese weights AND the whole 3,500 set
+      (over the 700 KB budget).
+   ========================================================================== */
+
+/* Inter — Latin variable, wght 100–900 · 48,368 B */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("inter-latin-var.woff2") format("woff2");
+}
+
+/* Noto Sans SC — ACTIVE: static Medium 500, full coverage · 573,164 B */
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("noto-sans-sc-500.woff2") format("woff2");
+}
+
+/* --------------------------------------------------------------------------
+   OPTION B — true variable 300–700 (2,200 CJK, 681,576 B, under 700 KB).
+   Recommended when Chinese text uses several weights. To use it, COMMENT OUT
+   the static 500 block above and UNCOMMENT this block.
+
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("noto-sans-sc-var-lite.woff2") format("woff2");
+}
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   OPTION C — true variable 300–700 with full 3,567 CJK (1,027.6 KiB).
+   Same swap as B; replace the URL with noto-sans-sc-var.woff2.
+
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("noto-sans-sc-var.woff2") format("woff2");
+}
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   USAGE (put this on <body> or :root):
+     font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+                  "Noto Sans CJK SC", sans-serif;
+     font-feature-settings: "kern" 1, "liga" 1, "ccmp" 1;
+     -webkit-font-smoothing: antialiased;
+     text-rendering: optimizeLegibility;
+
+   Notes:
+   · Latin letters, digits and most symbols come from Inter; Chinese falls
+     through to Noto Sans SC automatically. Inter has ↑ ↓ µ ° ³ · − but NOT
+     → ← ≤ ≥ ≈ ℃ or CJK punctuation, which the Noto subset includes — always
+     keep "Noto Sans SC" right after Inter in the stack.
+   · With Option B/C (variable) set a real weight: body 400, labels 500,
+     small caps/eyebrows 600, headings 700. Never leave font-weight unset.
+   · If you copy these @font-face blocks into web/index.html or a CSS file in
+     web/css/ or web/src/, use the URL prefix that resolves from that file:
+     "assets/fonts/..." from root-level HTML (or keep the stylesheet linked),
+     "../assets/fonts/..." from web/css/. The files are served from
+     web/assets/fonts/.
+   · Web font payload (Noto + Inter, before ~300 B HTTP overhead): A = 621,532 B
+     (607.0 KiB); B = 729,944 B (712.8 KiB); C = 1,100,612 B (1,074.8 KiB).
+   -------------------------------------------------------------------------- */
