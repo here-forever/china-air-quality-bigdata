@@ -59,4 +59,6 @@ Thumbs.db
 *.docx
 *.pdf
 !docs/**/*.pdf
+!实践报告-李嘉雨-202325330112.docx
+!实践报告-李嘉雨-202325330112.pdf
 results/*.log
